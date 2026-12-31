@@ -21,8 +21,7 @@ MODELS = {"Random Forest": "random_forest_regression",
 @st.cache_data
 def load_data():
     local = HERE / "data" / "abalone.data"
-    return pd.read_csv(local if local.exists() else URL,
-                       header=None, names=["Sex", *NUMERIC, "Rings"])
+    return pd.read_csv(URL, header=None, names=["Sex", *NUMERIC, "Rings"])
 
 
 df = load_data()
