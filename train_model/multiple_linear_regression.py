@@ -45,6 +45,7 @@ numerical_columns = [
 ]
 
 dataset = dataset.drop_duplicates()
+dataset = dataset[dataset["Height"] > 0]
 
 #### 3. Split Train and Test Data
 
@@ -100,12 +101,21 @@ print("NaN in X_test_ready:", np.isnan(X_test_ready).sum())
 cv = KFold(n_splits=5, shuffle=True, random_state=42)
 
 #### 7. Train a baseline Multiple Linear Regression
-
-### isi yh
+baseline_model = LinearRegression()
+baseline_model.fit(X_train_ready, y_train)
 
 #### 8. 5-Fold Cross Validation
+cv_scores = cross_val_score(
+    baseline_model, X_train_ready, y_train,
+    cv=cv, scoring="neg_root_mean_squared_error"
+)
 
-### tolong isi
+cv_rmse = -cv_scores
+
+print("RMSE tiap fold:", cv_rmse)
+print("Rata-rata RMSE:", cv_rmse.mean())
+
+best_model = baseline_model 
 
 #### 9. Evaluate the best model on the test data
 

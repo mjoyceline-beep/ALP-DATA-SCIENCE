@@ -100,11 +100,35 @@ print("NaN in X_test_ready:", np.isnan(X_test_ready).sum())
 cv = KFold(n_splits=5, shuffle=True, random_state=42)
 
 #### 7. Train a baseline Decision Tree Regression
-### isii sini 
+baseline_model = DecisionTreeRegressor(random_state=42)
+baseline_model.fit(X_train_ready, y_train)
+
+baseline_pred = baseline_model.predict(X_test_ready)
+
+print("Baseline MAE:", mean_absolute_error(y_test, baseline_pred))
+print("Baseline RMSE:", np.sqrt(mean_squared_error(y_test, baseline_pred)))
+print("Baseline R2:", r2_score(y_test, baseline_pred))
 
 #### 8. Tune the model using GridSearchCV with 5-fold cross-validation
+param_grid = {
+    "max_depth": [3, 5, 7, 10, None],
+    "min_samples_split": [2, 10, 20],
+    "min_samples_leaf": [1, 5, 10, 20]
+}
 
-### isi sini yaw
+grid_search = GridSearchCV(
+    DecisionTreeRegressor(random_state=42),
+    param_grid,
+    cv=cv,
+    scoring="neg_root_mean_squared_error"
+)
+
+grid_search.fit(X_train_ready, y_train)
+
+best_model = grid_search.best_estimator_
+s
+print("Best parameters:", grid_search.best_params_)
+print("Best CV RMSE:", -grid_search.best_score_)
 
 #### 9. Evaluate the best model on the test data
 
